@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operação Lua de Mel ✈️</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ajude os noivos a embarcar na lua de mel: doe qualquer valor por Pix.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Operação Lua de Mel ✈️">
+<meta property="og:description" content="Ajude os noivos a embarcar na lua de mel: doe qualquer valor por Pix.">
+<meta property="og:image" content="https://thiagoemaju.netlify.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4A5D4E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--olive-50:243 245 243;--olive-100:229 233 229;--olive-200:200 208 201;--olive-700:74 93 78;--olive-800:59 74 62;--gold-50:251 246 225;--gold-100:247 238 196;--gold-500:212 175 55;--gold-600:191 158 50;--gold-700:148 123 38;--cream-100:253 251 247;--cream-200:245 243 239;--cream-400:228 226 222;--ink:42 52 44;--muted:95 107 97}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:rgb(var(--ink));background:radial-gradient(circle at 80% 0,rgb(var(--gold-100)),transparent 45%),rgb(var(--cream-100));min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 56px;text-align:center;position:relative}
+.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:11px;font-weight:700;color:rgb(var(--gold-700))}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(40px,11vw,60px);line-height:1;margin:12px 0 8px;letter-spacing:-.01em}
+h1 i{color:rgb(var(--olive-700))}
+.names{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;color:rgb(var(--olive-700));margin:0 0 6px}
+.logo{height:54px;max-width:180px;object-fit:contain;margin:0 auto 10px;display:none}
+p.lead{color:rgb(var(--muted));font-size:16px;line-height:1.6;margin:10px auto 22px;max-width:440px}
+.plane{display:inline-block;animation:fly 5s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(-14px,6px) rotate(-6deg)}50%{transform:translate(14px,-8px) rotate(4deg)}}
+.card{background:#fff;border:1px solid rgb(var(--cream-400));border-radius:28px;padding:26px 22px;box-shadow:0 26px 50px rgb(var(--olive-700)/.12);position:relative}
+.qrbox{display:inline-block;padding:14px;border-radius:20px;border:1px solid rgb(var(--gold-600));position:relative;overflow:hidden;background:#fff}
+#qr{width:264px;height:264px;display:flex;align-items:center;justify-content:center}
+#qr img,#qr canvas{width:100%!important;height:100%!important}
+.scan{position:absolute;left:14px;right:14px;height:3px;background:rgb(var(--gold-500));box-shadow:0 0 14px rgb(var(--gold-500));animation:scan 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes scan{0%{top:14px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% - 17px);opacity:0}}
+.any{margin:14px 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600}
+.holder{color:rgb(var(--muted));font-size:13px}
+.copy{display:flex;gap:8px;align-items:center;background:rgb(var(--cream-200));border:1px solid rgb(var(--cream-400));border-radius:14px;padding:6px 6px 6px 14px;margin-top:14px}
+.copy input{flex:1;min-width:0;border:0;background:transparent;font:12px ui-monospace,Menlo,monospace;color:rgb(var(--ink));outline:0;text-overflow:ellipsis}
+.btn{border:0;cursor:pointer;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:13px 20px;min-height:44px;background:rgb(var(--olive-700));color:#fff;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:rgb(var(--olive-800))}
+.btn.ghost{background:transparent;color:rgb(var(--olive-700));border:1px solid rgb(var(--olive-200))}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.sep{height:1px;background:rgb(var(--cream-400));margin:24px 0}
+.ask{font-size:14px;color:rgb(var(--muted));margin:0 0 10px}
+input.name{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgb(var(--cream-400));background:rgb(var(--cream-100));font:15px Inter,sans-serif;margin-bottom:10px;outline:0}
+input.name:focus{border-color:rgb(var(--olive-700))}
+.thanks{display:none;padding:18px 6px}
+.thanks h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;margin:6px 0}
+.missing{display:none;padding:34px 10px;color:rgb(var(--muted));line-height:1.6}
+.heart{position:fixed;bottom:-30px;font-size:22px;pointer-events:none;animation:rise 2.6s ease-out forwards;z-index:9}
+@keyframes rise{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+.tools{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.foot{margin-top:22px;font-size:12px;color:rgb(var(--muted))}
+/* modo telão: só o QR, enorme, para projetar na festa */
+body.telao .wrap{max-width:none;padding:18px}
+body.telao .card{box-shadow:none;border:0;background:transparent;padding:0}
+body.telao #qr{width:min(70vh,86vw);height:min(70vh,86vw)}
+body.telao .sep,body.telao .copy,body.telao .ask,body.telao #formArea,body.telao .foot,body.telao p.lead,body.telao .names,body.telao .holder{display:none}
+body.telao h1{font-size:clamp(36px,7vh,64px);margin:0 0 10px}
+body.telao .any{font-size:clamp(24px,4.5vh,40px)}
+body.telao .tools .btn:not(#btnTelao){display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+button:focus-visible,input:focus-visible{outline:2px solid rgb(var(--gold-600));outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img id="logo" class="logo" alt="">
+  <div class="eyebrow">Festa de casamento</div>
+  <h1><span class="plane">✈️</span> Operação <i>Lua de Mel</i></h1>
+  <p class="names" id="names"></p>
+  <p class="lead" id="lead">Quer nos ajudar a embarcar? Doe qualquer valor, do tamanho do seu carinho, escaneando o QR Code abaixo.</p>
+
+  <section class="card">
+    <div id="ready" style="display:none">
+      <div class="qrbox"><div id="qr"></div><div class="scan"></div></div>
+      <div class="any">Qualquer valor 💛</div>
+      <div class="holder" id="holder"></div>
+      <div class="copy"><input id="code" readonly aria-label="Pix copia e cola"><button class="btn" id="copyBtn" type="button">Copiar</button></div>
+      <div id="formArea">
+        <div class="sep"></div>
+        <p class="ask">Já fez o Pix? Conta pra gente quem foi! (opcional)</p>
+        <input class="name" id="gname" maxlength="80" placeholder="Seu nome" autocomplete="name">
+        <button class="btn" id="claimBtn" type="button" style="width:100%">Avisar os noivos</button>
+      </div>
+      <div class="thanks" id="thanks"><div style="font-size:44px">💛</div><h2>Obrigado pelo carinho!</h2><p class="holder">Os noivos vão conferir o Pix e agradecer pessoalmente.</p></div>
+    </div>
+    <div class="missing" id="missing"><div style="font-size:40px">✈️</div><span id="missmsg">Os noivos ainda estão preparando o QR Code da Operação Lua de Mel. Volte em breve!</span></div>
+  </section>
+
+  <div class="tools"><button class="btn ghost" id="btnTelao" type="button">Modo telão</button></div>
+  <div class="foot">Cada Pix vai direto para a conta dos noivos.</div>
+</main>
+<script>
+(function(){
+var SUPABASE_URL="https://htpjrrqoncbdvpfdmnkq.supabase.co";
+var ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0cGpycnFvbmNiZHZwZmRtbmtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwMDEyNzUsImV4cCI6MjEwOTU3NzI3NX0.C9UAlPfCFakWWNfgxrnAA71w9qcsZ-cJirvgU9BZq7s";
+var $=function(i){return document.getElementById(i)};
+var qs=new URLSearchParams(location.search);
+var parts=location.pathname.replace(/\/+$/,'').split('/');
+var slug=(qs.get('t')||parts[parts.length-1]||'').replace(/\.html$/,'').toLowerCase().trim();   // código público da página (não é o código de acesso do casal)
+if(slug==='lua-de-mel')slug='';
+var pix={key:'',name:'',city:''};
+// ---- tema do casal
+function h2r(h){h=String(h||'').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');if(!/^[0-9a-f]{6}$/i.test(h))return null;var n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]}
+function mix(a,b,t){return a.map(function(v,i){return v+(b[i]-v)*t})}
+function lum(c){var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])}
+function theme(t){
+  var P=h2r(t.primary)||[74,93,78];for(var i=0;i<25&&1.05/(lum(P)+.05)<4.5;i++)P=mix(P,[0,0,0],.07);
+  var A=h2r(t.accent)||[212,175,55],B=h2r(t.background)||[253,251,247];for(var j=0;j<25&&lum(B)<.7;j++)B=mix(B,[255,255,255],.15);
+  var W=[255,255,255],K=[0,0,0],v={},r=document.documentElement.style;
+  [[50,.95],[100,.89],[200,.76]].forEach(function(p){v['olive-'+p[0]]=mix(P,W,p[1])});
+  v['olive-700']=P;v['olive-800']=mix(P,K,.2);
+  [[50,.92],[100,.85]].forEach(function(p){v['gold-'+p[0]]=mix(A,W,p[1])});
+  v['gold-500']=A;v['gold-600']=mix(A,K,.1);v['gold-700']=mix(A,K,.3);
+  v['cream-100']=B;v['cream-200']=mix(B,K,.03);v['cream-400']=mix(B,K,.1);
+  Object.keys(v).forEach(function(k){r.setProperty('--'+k,v[k].map(Math.round).join(' '))});
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#'+mix(P,K,.2).map(function(x){return Math.round(x).toString(16).padStart(2,'0')}).join('');
+  return '#'+P.map(function(x){return Math.round(x).toString(16).padStart(2,'0')}).join('');
+}
+// ---- Pix (BR Code estático, sem valor: cada convidado digita o que quiser)
+function tlv(id,v){v=String(v);return id+String(v.length).padStart(2,'0')+v}
+function crc(s){var c=0xFFFF,b=new TextEncoder().encode(s);for(var k=0;k<b.length;k++){c^=b[k]<<8;for(var i=0;i<8;i++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function san(t,m){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 .\-]/g,'').replace(/\s+/g,' ').trim().toUpperCase().slice(0,m)}
+function payload(){
+  var mai=tlv('00','br.gov.bcb.pix')+tlv('01',String(pix.key).trim());
+  var b=tlv('00','01')+tlv('01','11')+tlv('26',mai)+tlv('52','0000')+tlv('53','986')+tlv('58','BR')+tlv('59',san(pix.name,25)||'RECEBEDOR')+tlv('60',san(pix.city,15)||'BRASIL')+tlv('62',tlv('05','***'))+'6304';
+  return b+crc(b);
+}
+function draw(color){
+  var code=payload();$('code').value=code;$('holder').textContent=pix.name?('Para '+pix.name):'';
+  var q=$('qr');q.innerHTML='';
+  function go(){new QRCode(q,{text:code,width:264,height:264,colorDark:color||'#4A5D4E',colorLight:'#FFFFFF',correctLevel:QRCode.CorrectLevel.M})}
+  if(window.QRCode)go();else{var t=setInterval(function(){if(window.QRCode){clearInterval(t);go()}},200)}
+  $('ready').style.display='block';$('missing').style.display='none';
+}
+$('copyBtn').onclick=function(){
+  var v=$('code').value,b=$('copyBtn'),done=function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},2200)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done).catch(function(){$('code').select();document.execCommand('copy');done()});
+  else{$('code').select();document.execCommand('copy');done()}
+};
+function hearts(){for(var i=0;i<14;i++){(function(i){setTimeout(function(){var h=document.createElement('div');h.className='heart';h.textContent=['💛','🤍','✈️','💍'][i%4];h.style.left=(8+Math.random()*84)+'%';document.body.appendChild(h);setTimeout(function(){h.remove()},2800)},i*120)})(i)}}
+$('claimBtn').onclick=function(){
+  var b=$('claimBtn');b.disabled=true;
+  fetch(SUPABASE_URL+'/rest/v1/rpc/claim_donation_luademel',{method:'POST',headers:{apikey:ANON_KEY,Authorization:'Bearer '+ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:slug,p_name:'[Lua de mel] '+$('gname').value.trim()})})
+  .then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){if(!d||!d.ok)throw 0;
+    $('formArea').style.display='none';$('thanks').style.display='block';hearts();
+  }).catch(function(){b.disabled=false;alert('Não conseguimos avisar os noivos agora. Tente de novo em instantes.')});
+};
+$('btnTelao').onclick=function(){var on=document.body.classList.toggle('telao');$('btnTelao').textContent=on?'Sair do telão':'Modo telão';if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});if(!on&&document.fullscreenElement)document.exitFullscreen()};
+if(qs.get('telao')==='1'){document.body.classList.add('telao');$('btnTelao').textContent='Sair do telão'}
+function miss(m){$('missmsg').textContent=m;$('missing').style.display='block'}
+if(!slug){miss('Link inválido: falta o código da página. Peça o link novamente aos noivos.');return}
+fetch(SUPABASE_URL+'/rest/v1/rpc/luademel_public',{method:'POST',headers:{apikey:ANON_KEY,Authorization:'Bearer '+ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:slug})})
+.then(function(r){return r.ok?r.json():null}).then(function(s){
+  if(!s){miss('Não encontramos esta página. Confira se o link está completo com os noivos.');return}
+  var color=null;if(s.theme&&s.theme.primary)color=theme(s.theme);
+  if(s.couple_display){$('names').textContent=s.couple_display;document.title='Operação Lua de Mel — '+s.couple_display}
+  if(s.logo_data){var l=$('logo');l.src=s.logo_data;l.alt=s.couple_display||'';l.style.display='block'}
+  pix.key=s.pix_key||'';pix.name=s.pix_holder||s.couple_display||'';pix.city=s.pix_city||s.city||'';
+  if(String(pix.key).trim())draw(color);else miss('Os noivos ainda não cadastraram a chave Pix. Volte em breve!');
+}).catch(function(e){miss('Não conseguimos carregar agora. Verifique sua internet e tente de novo.')});
+})();
+</script>
+</body>
+</html>

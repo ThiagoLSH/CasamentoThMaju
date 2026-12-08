@@ -1,0 +1,6 @@
+.DS_Store
+.netlify/
+*.bak-*
+*.zip
+supabase/02_seed.sql
+supabase/03_credenciais.sql

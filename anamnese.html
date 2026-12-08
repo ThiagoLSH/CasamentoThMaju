@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anamnese do Casal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Conte como vocês imaginam o casamento: um passo a passo rápido para começar o planejamento.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anamnese do Casal">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Vamos começar o planejamento do casamento?">
+  <meta property="og:description" content="Um passo a passo rápido para contar como vocês imaginam o grande dia.">
+  <meta property="og:image" content="https://thiagoemaju.netlify.app/og-anamnese.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <style>
+    :root { --bg:#faf6ee; --card:#fffdf8; --ink:#33402a; --muted:#6f6f62; --line:#e6dcc6; --gold:#b8975a; --olive:#4a5a3a; --olive-ink:#fff; --soft:#f1ead8; --err:#a33a2c; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1b2016; --card:#242b1d; --ink:#ece6d4; --muted:#b4b29f; --line:#3a4430; --gold:#d4b373; --olive:#8aa070; --olive-ink:#16190f; --soft:#2d3624; --err:#e58a7b; } }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; }
+    body { background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif; line-height:1.5; }
+    .wrap { max-width:640px; margin:0 auto; padding:20px 16px 60px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; font-size:13px; color:var(--muted); }
+    .top strong { color:var(--ink); }
+    .linkbtn { background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:inherit; padding:4px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px 20px; }
+    h1,h2 { font-family:Georgia,'Baskerville',serif; font-weight:400; margin:0; }
+    h1 { font-size:30px; font-style:italic; }
+    h2 { font-size:28px; margin:6px 0 6px; }
+    .kicker { text-transform:uppercase; letter-spacing:.22em; font-size:11px; font-weight:700; color:var(--gold); }
+    .sub { color:var(--muted); font-size:14px; margin:6px 0 18px; }
+    .bar { display:flex; gap:5px; margin-bottom:20px; }
+    .bar i { flex:1; height:5px; border-radius:99px; background:var(--line); }
+    .bar i.on { background:var(--gold); }
+    .q { margin:22px 0 8px; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.06em; }
+    .opts { display:flex; flex-wrap:wrap; gap:8px; }
+    .opt { padding:11px 15px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:14px; cursor:pointer; text-align:left; }
+    .opt:hover { border-color:var(--gold); }
+    .opt.sel { background:var(--olive); color:var(--olive-ink); border-color:var(--olive); font-weight:600; }
+    .hint { font-size:12px; color:var(--muted); margin-top:10px; }
+    .pal { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+    .pal .opt { padding:12px; }
+    .sw { display:flex; gap:6px; margin-bottom:8px; }
+    .sw span { width:26px; height:26px; border-radius:50%; border:1px solid rgba(0,0,0,.12); }
+    .row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+    .row:last-child { border-bottom:0; }
+    .row .opt { padding:7px 11px; font-size:13px; }
+    .nav { display:flex; justify-content:space-between; gap:10px; margin-top:26px; }
+    .btn { padding:13px 22px; border-radius:99px; border:0; background:var(--olive); color:var(--olive-ink); font:700 13px inherit; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; text-decoration:none; display:inline-block; }
+    .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+    .btn[disabled] { opacity:.5; cursor:default; }
+    label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin:14px 0 6px; }
+    input[type=text],input[type=password],input[type=number] { width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; font-size:16px; }
+    .err { color:var(--err); font-size:13px; margin-top:10px; min-height:18px; }
+    .info { background:var(--soft); border-radius:12px; padding:14px 16px; font-size:15px; }
+    .save { font-size:12px; color:var(--muted); text-align:right; margin-top:10px; min-height:16px; }
+    .hidden { display:none !important; }
+    .brand-grid { display:grid; grid-template-columns:1fr; gap:18px; }
+    .crow { display:flex; align-items:center; gap:12px; margin:10px 0; }
+    .crow input[type=color] { width:48px; height:48px; padding:2px; border-radius:10px; border:1px solid var(--line); background:var(--card); cursor:pointer; flex-shrink:0; }
+    .crow .lbl { flex:1; min-width:0; font-size:14px; font-weight:600; } .crow .lbl small { display:block; font-weight:400; color:var(--muted); font-size:12px; }
+    .crow input[type=text] { width:92px; padding:8px 10px; font-size:13px; font-family:monospace; }
+    .logobox { width:84px; height:84px; border:1px dashed var(--line); border-radius:12px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--bg); flex-shrink:0; font-size:11px; color:var(--muted); text-align:center; }
+    .logobox img { max-width:100%; max-height:100%; object-fit:contain; }
+    .sug { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; } .sug > div { display:flex; align-items:center; gap:6px; padding:4px 6px; border:1px solid var(--line); border-radius:10px; background:var(--card); font-size:11px; }
+    .sug i { width:22px; height:22px; border-radius:6px; border:1px solid rgba(0,0,0,.12); display:block; }
+    .sug button { border:0; background:var(--soft); color:var(--ink); border-radius:6px; padding:3px 6px; font-size:10px; font-weight:700; cursor:pointer; }
+    .ok { color:var(--olive); } .bad { color:var(--err); }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:480px){ .two{grid-template-columns:1fr;} }
+    input[type=date] { width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; font-size:16px; }
+    .chk { display:flex; gap:8px; align-items:center; margin-top:12px; font-size:14px; text-transform:none; letter-spacing:0; font-weight:500; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span id="who"></span><span><button class="linkbtn" id="to-login" onclick="showLogin()">Já tenho conta</button><button class="linkbtn hidden" id="logout" onclick="doLogout()">Sair</button></span></div>
+
+  <!-- LOGIN (casais que já têm conta) -->
+  <section id="login" class="card hidden">
+    <div class="kicker">Já tenho conta</div>
+    <h1>Entrar</h1>
+    <p class="sub">Use o código do casal e a senha dos noivos para rever ou ajustar a anamnese. Cada casal enxerga só a sua.</p>
+    <form onsubmit="doLogin(event)">
+      <label for="slug">Código do casal</label>
+      <input type="text" id="slug" autocomplete="off" autocapitalize="off" placeholder="ex.: ana-e-pedro">
+      <label for="pwd">Senha dos noivos</label>
+      <input type="password" id="pwd" autocomplete="current-password">
+      <div class="err" id="login-err"></div>
+      <div class="nav"><button class="btn ghost" type="button" onclick="showSignup()">Primeiro acesso</button><button class="btn" id="login-btn" type="submit">Entrar</button></div>
+    </form>
+  </section>
+
+  <!-- WIZARD -->
+  <section id="wizard" class="card hidden">
+    <div class="bar" id="bar"></div>
+    <div id="step"></div>
+    <div class="save" id="save"></div>
+    <div class="nav"><button class="btn ghost" id="back" onclick="go(-1)">Voltar</button><button class="btn" id="next" onclick="go(1)">Continuar</button></div>
+  </section>
+
+  <!-- FIM -->
+  <section id="done" class="card hidden" style="text-align:center">
+    <div style="font-size:42px">🤍</div>
+    <h2 id="done-title">Anamnese concluída!</h2>
+    <p class="sub" id="done-text">Guardamos tudo. Dá para voltar e ajustar quando quiserem.</p>
+    <p class="sub" style="margin-top:-6px">Para onde querem ir agora?</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="btn" href="painel.html" id="to-panel">Ir para o painel</a>
+      <a class="btn ghost" href="index.html" id="to-site">Ver o site dos convidados</a>
+      <button class="btn ghost" id="review" onclick="restart()">Revisar respostas</button>
+    </div>
+  </section>
+</div>
+<script>
+// ===== IDENTIDADE VISUAL: cores do casal + logo (motor compartilhado) =====
+var THEME_DEFAULT = { primary: '#4A5D4E', accent: '#D4AF37', background: '#FDFBF7' };
+function _hex2rgb(h) {
+  h = String(h || '').trim().replace('#', '');
+  if (/^[0-9a-f]{3}$/i.test(h)) h = h.split('').map(function (c) { return c + c; }).join('');
+  if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+  var n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function _rgb2hex(c) { return '#' + c.map(function (v) { return Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0'); }).join(''); }
+function _mix(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
+function _lum(c) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
+// Gera toda a escala de cores do site a partir das 3 cores escolhidas (e garante contraste legível)
+function themeVars(t) {
+  t = t || {};
+  var P = _hex2rgb(t.primary) || _hex2rgb(THEME_DEFAULT.primary);
+  for (var i = 0; i < 25 && 1.05 / (_lum(P) + 0.05) < 4.5; i++) P = _mix(P, [0, 0, 0], 0.07);   // texto branco precisa ler bem sobre a cor principal
+  var A = _hex2rgb(t.accent) || _hex2rgb(THEME_DEFAULT.accent);
+  var B = _hex2rgb(t.background) || _hex2rgb(THEME_DEFAULT.background);
+  for (var j = 0; j < 25 && _lum(B) < 0.7; j++) B = _mix(B, [255, 255, 255], 0.15);                   // o fundo do site é sempre claro
+  var W = [255, 255, 255], K = [0, 0, 0], v = {};
+  [[50, .95], [100, .89], [200, .76], [300, .5], [400, .32], [500, .17], [600, .07]].forEach(function (p) { v['olive-' + p[0]] = _mix(P, W, p[1]); });
+  v['olive-700'] = P; v['olive-800'] = _mix(P, K, .2); v['olive-900'] = _mix(P, K, .42);
+  [[50, .92], [100, .85], [200, .7], [300, .3], [400, .15]].forEach(function (p) { v['gold-' + p[0]] = _mix(A, W, p[1]); });
+  v['gold-500'] = A; v['gold-600'] = _mix(A, K, .1); v['gold-700'] = _mix(A, K, .3);
+  v['cream-50'] = W; v['cream-100'] = B;
+  [[200, .03], [300, .06], [400, .1], [500, .18]].forEach(function (p) { v['cream-' + p[0]] = _mix(B, K, p[1]); });
+  return v;
+}
+function applyThemeVars(t) {
+  var v = themeVars(t), root = document.documentElement;
+  Object.keys(v).forEach(function (k) { root.style.setProperty('--' + k, v[k].map(function (x) { return Math.round(x); }).join(' ')); });
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', _rgb2hex(v['olive-800']));
+}
+function cssVarHex(name, fallback) {
+  try { var raw = getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim().split(/\s+/).map(Number); if (raw.length === 3 && raw.every(function (n) { return isFinite(n); })) return _rgb2hex(raw); } catch (e) {}
+  return fallback;
+}
+// Aplica identidade (cores + logo + ícone da aba) a partir das configurações do casal
+function applyBranding(s, slug) {
+  s = s || {};
+  var hasTheme = s.theme && s.theme.primary;
+  applyThemeVars(hasTheme ? s.theme : null);
+  try { if (slug) { if (hasTheme) localStorage.setItem('THEME_' + slug, JSON.stringify(s.theme)); else localStorage.removeItem('THEME_' + slug); } } catch (e) {}
+  var img = document.getElementById('set-nav-logo'), ini = document.getElementById('set-nav-initials');
+  if (img) { if (s.logoData) { img.src = s.logoData; img.classList.remove('hidden'); if (ini) ini.classList.add('hidden'); } else { img.removeAttribute('src'); img.classList.add('hidden'); if (ini) ini.classList.remove('hidden'); } }
+  var fav = document.querySelector('link[rel="icon"]');
+  if (s.logoData) { if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; document.head.appendChild(fav); } fav.type = 'image/png'; fav.href = s.logoData; }
+  else if (fav) fav.remove();
+}
+// Lê a imagem enviada: recorta as bordas vazias, reduz para caber bem na barra do site e sugere cores da logo
+function processLogoFile(file, opts) {
+  opts = opts || {};
+  return new Promise(function (resolve, reject) {
+    if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) return reject(new Error('Envie uma imagem PNG, JPG ou WebP.'));
+    if (file.size > 8 * 1024 * 1024) return reject(new Error('Imagem muito grande (máximo 8 MB).'));
+    var fr = new FileReader();
+    fr.onerror = function () { reject(new Error('Não foi possível ler a imagem.')); };
+    fr.onload = function () {
+      var img = new Image();
+      img.onerror = function () { reject(new Error('Imagem inválida.')); };
+      img.onload = function () {
+        try {
+          var w0 = img.naturalWidth, h0 = img.naturalHeight, s0 = Math.min(1, 1400 / Math.max(w0, h0));
+          var w = Math.max(1, Math.round(w0 * s0)), h = Math.max(1, Math.round(h0 * s0));
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
+          var im = x.getImageData(0, 0, w, h), d = im.data;
+          if (opts.removeWhite) {                                   // fundo branco vira transparente
+            for (var p = 0; p < d.length; p += 4) { var mn = Math.min(d[p], d[p + 1], d[p + 2]); if (mn >= 240) d[p + 3] = 0; else if (mn > 205) d[p + 3] = Math.min(d[p + 3], Math.round((240 - mn) / 35 * 255)); }
+            x.putImageData(im, 0, 0);
+          }
+          var minX = w, minY = h, maxX = -1, maxY = -1;
+          for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) if (d[(yy * w + xx) * 4 + 3] > 10) { if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (yy < minY) minY = yy; if (yy > maxY) maxY = yy; }
+          if (maxX < 0) return reject(new Error('A imagem parece vazia.'));
+          var pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.02);
+          minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad); maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);
+          var cw = maxX - minX + 1, ch = maxY - minY + 1, sc = Math.min(1, 480 / Math.max(cw, ch));
+          var out = document.createElement('canvas'); out.width = Math.max(1, Math.round(cw * sc)); out.height = Math.max(1, Math.round(ch * sc));
+          out.getContext('2d').drawImage(c, minX, minY, cw, ch, 0, 0, out.width, out.height);
+          var url = out.toDataURL('image/png');
+          while (url.length > 200000 && out.width > 120) {           // mantém leve para o site abrir rápido
+            var o2 = document.createElement('canvas'); o2.width = Math.round(out.width * 0.8); o2.height = Math.round(out.height * 0.8);
+            o2.getContext('2d').drawImage(out, 0, 0, o2.width, o2.height); out = o2; url = out.toDataURL('image/png');
+          }
+          resolve({ dataUrl: url, colors: extractPalette(out) });
+        } catch (e) { reject(new Error('Não foi possível processar a imagem.')); }
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+// Imagem da prévia do link (1200x630): nomes, data, cores e logo do casal
+function makeOgCard(o) {
+  o = o || {};
+  var v = themeVars(o.theme), c = function (k) { return 'rgb(' + v[k].map(Math.round).join(',') + ')'; };
+  var W = 1200, H = 630, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d');
+  return new Promise(function (resolve) {
+    function draw(img) {
+      x.fillStyle = c('cream-100'); x.fillRect(0, 0, W, H);
+      x.strokeStyle = c('gold-500'); x.lineWidth = 2; x.strokeRect(40, 40, W - 80, H - 80);
+      x.globalAlpha = 0.45; x.lineWidth = 1; x.strokeRect(54, 54, W - 108, H - 108); x.globalAlpha = 1;
+      x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      var spaced = function (t, y, size, color, sp) {
+        x.font = '600 ' + size + 'px Helvetica, Arial, sans-serif'; x.fillStyle = color;
+        var w = 0, i; for (i = 0; i < t.length; i++) w += x.measureText(t[i]).width + sp; w -= sp;
+        var px = (W - w) / 2; x.textAlign = 'left';
+        for (i = 0; i < t.length; i++) { x.fillText(t[i], px, y); px += x.measureText(t[i]).width + sp; }
+        x.textAlign = 'center';
+      };
+      var top = 0;
+      if (img) {
+        var s = Math.min(190 / img.height, 620 / img.width), lw = img.width * s, lh = img.height * s;
+        x.drawImage(img, (W - lw) / 2, 82, lw, lh); top = lh - 40;
+      }
+      spaced('VOCÊ ESTÁ CONVIDADO(A)', 210 + top, 24, c('gold-600'), 8);
+      var names = String(o.names || 'Nosso Casamento'), size = img ? 84 : 96;
+      do { x.font = 'italic ' + size + 'px Georgia, "Times New Roman", serif'; size -= 4; } while (x.measureText(names).width > 1000 && size > 40);
+      x.fillStyle = c('olive-700'); x.fillText(names, W / 2, 330 + top);
+      x.fillStyle = c('gold-500'); x.fillRect(W / 2 - 45, 362 + top, 90, 2);
+      var sub = [o.date, o.city].filter(Boolean).join('  •  ');
+      x.font = '32px Georgia, "Times New Roman", serif'; x.fillStyle = 'rgb(107,107,94)';
+      x.fillText(sub || 'Confirme sua presença e deixe seu recado', W / 2, 420 + top);
+      if (sub) { x.font = '26px Georgia, "Times New Roman", serif'; x.fillStyle = 'rgb(140,140,125)'; x.fillText('Confirme sua presença e deixe seu recado', W / 2, 470 + top); }
+      resolve(cv.toDataURL('image/jpeg', 0.86));
+    }
+    if (o.logo) { var im = new Image(); im.onload = function () { draw(im); }; im.onerror = function () { draw(null); }; im.src = o.logo; } else draw(null);
+  });
+}
+function dateBRText(iso) {
+  var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  var M = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  return m ? m[3] + ' de ' + M[parseInt(m[2], 10) - 1] + ' de ' + m[1] : '';
+}
+// Cores marcantes da logo (ignora transparência, branco e cinzas) para sugerir ao casal
+function extractPalette(canvas) {
+  var s = 64 / Math.max(canvas.width, canvas.height), w = Math.max(1, Math.round(canvas.width * s)), h = Math.max(1, Math.round(canvas.height * s));
+  var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(canvas, 0, 0, w, h);
+  var d = x.getImageData(0, 0, w, h).data, buckets = {};
+  for (var i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 200) continue;
+    var r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0;
+    if (mn > 225 || mx < 25) continue;
+    var k = (r >> 4) + ',' + (g >> 4) + ',' + (b >> 4), e = buckets[k] || (buckets[k] = { n: 0, r: 0, g: 0, b: 0, sat: sat });
+    e.n++; e.r += r; e.g += g; e.b += b;
+  }
+  var list = Object.keys(buckets).map(function (k) { var e = buckets[k]; return { c: [e.r / e.n, e.g / e.n, e.b / e.n], score: e.n * (0.35 + e.sat) }; }).sort(function (a, b) { return b.score - a.score; });
+  var picked = [];
+  list.forEach(function (it) { if (picked.length < 5 && picked.every(function (p) { var dd = Math.abs(p[0] - it.c[0]) + Math.abs(p[1] - it.c[1]) + Math.abs(p[2] - it.c[2]); return dd > 90; })) picked.push(it.c); });
+  return picked.map(_rgb2hex);
+}
+</script>
+<script>
+(function () {
+  var SUPABASE_URL = "https://htpjrrqoncbdvpfdmnkq.supabase.co";
+  var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0cGpycnFvbmNiZHZwZmRtbmtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwMDEyNzUsImV4cCI6MjEwOTU3NzI3NX0.C9UAlPfCFakWWNfgxrnAA71w9qcsZ-cJirvgU9BZq7s";
+  var TOKEN_KEY = 'ADMIN_SESSION_TOKEN';          // mesma chave do painel: a sessão vale nas duas telas
+  var SLUG_KEY = 'COUPLE_SLUG';
+  var DRAFT_KEY = 'ANAMNESE_RASCUNHO';
+
+  function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function sdel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+  function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function ldel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  var token = sget(TOKEN_KEY);
+  var slug = '';
+  var sb = supabase.createClient(SUPABASE_URL, ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: function (input, init) {
+      init = init || {};
+      var h = new Headers(init.headers || {});
+      if (token) h.set('x-admin-token', token);           // QUEM está pedindo (sessão do casal)
+      if (slug) h.set('x-couple-slug', slug);             // DE QUAL casal
+      return fetch(input, Object.assign({}, init, { headers: h }));
+    } }
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+  function show(id) { ['login', 'wizard', 'done'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); }
+
+  var CATS = ['Local e cerimônia', 'Buffet', 'Bar de drinks', 'Decoração', 'Música', 'Fotografia', 'Filmagem', 'Convites', 'Transporte', 'Beleza e trajes', 'Convidados', 'Financeiro'];
+  var ALL_STEPS = [
+    { title: 'Vocês', type: 'couple' },
+    { title: 'A data', type: 'date' },
+    { title: 'Bênção das alianças', sub: 'Vocês farão uma bênção das alianças antes do casamento?', type: 'blessing' },
+    { title: 'O momento', qs: [
+      { id: 'momento', label: 'Em que ponto vocês estão?', opts: ['Começando agora', 'Em reuniões', 'Quase fechando', 'Contratando', 'Tudo contratado'] } ] },
+    { title: 'O casamento', sub: 'Algumas perguntas rápidas — pode pular e decidir depois.', skip: true, qs: [
+      { id: 'cerimonia_tipo', label: 'Qual será o tipo de cerimônia?', opts: ['Religioso com efeito civil', 'Religioso (o civil é em outro momento)', 'Só civil', 'Cerimônia simbólica'] },
+      { id: 'onde', label: 'Onde vai ser?', opts: ['Na nossa cidade', 'Em outra cidade', 'Fora do Brasil'] },
+      { id: 'cerimonia_festa', label: 'Cerimônia e festa', opts: ['No mesmo lugar', 'Igreja e festa (em lugares diferentes)', 'Só a festa'] },
+      { id: 'fornecedores', label: 'Fornecedores', opts: ['Espaço completo (quase tudo num contrato)', 'Um por um (vocês escolhem cada um)'] },
+      { id: 'estilo', label: 'Estilo do casamento', opts: ['Clássico', 'Campo', 'Praia', 'Moderno', 'Rústico', 'Boho', 'Minimalista'] } ] },
+    { title: 'Orçamento', sub: 'Quanto vocês pretendem investir? Pode pular e definir depois.', skip: true, type: 'budget' },
+    { title: 'Mais detalhes', sub: 'Opcional — quanto mais vocês contarem, melhor o planejamento.', skip: true, qs: [
+      { id: 'foto_filmagem', label: 'Foto e filmagem com a mesma equipe?', opts: ['Mesma equipe', 'Separadas', 'Só foto'] },
+      { id: 'trajes', label: 'Como vão escolher os trajes?', opts: ['Comprar pronto', 'Sob medida', 'Alugar'] },
+      { id: 'celebrante', label: 'Quem vai celebrar?', opts: ['Celebrante', 'Juiz de paz', 'Religioso'] },
+      { id: 'musica_ao_vivo', label: 'Música ao vivo na cerimônia?', opts: ['Sim', 'Não (o DJ resolve)'] },
+      { id: 'cortejo', label: 'Vão ter cortejo?', opts: ['Padrinhos', 'Daminhas e pajens', 'Nenhum'] },
+      { id: 'convites', label: 'Como vão ser os convites?', opts: ['Impressos', 'Digitais', 'Os dois'] },
+      { id: 'civil', label: 'E o casamento civil?', opts: ['Religioso com efeito civil', 'No cartório (em outro dia)', 'Juiz de paz na festa', 'Já somos casados'] },
+      { id: 'beleza', label: 'Cabelo e maquiagem?', opts: ['Com profissional', 'Por conta própria'] } ] },
+    { title: 'Identidade visual', sub: 'Mandem a logo de vocês e escolham as cores. O site dos convidados inteiro se adapta a elas.', skip: true, type: 'brand' },
+    { title: 'Responsáveis', sub: 'Quem cuida de cada parte? Vale para as próximas tarefas.', skip: true, type: 'owners' },
+    { title: 'Criar o acesso', sub: 'Último passo: escolham o código e a senha de vocês para entrar no painel.', type: 'account', signupOnly: true }
+  ];
+
+  var mode = 'signup';          // 'signup' (primeiro acesso, ainda sem conta) | 'account' (casal logado)
+  var STEPS = ALL_STEPS;
+  var answers = {};
+  var form = { groom: '', bride: '', city: '', date: '', undecided: false, slug: '', slugTouched: false };
+  var couple = {};
+  var stepIdx = 0;
+  var saveTimer = null, slugTimer = null, slugOk = null;
+
+  function setSave(t) { $('save').textContent = t || ''; }
+  function saveDraft() { if (mode === 'signup') lset(DRAFT_KEY, JSON.stringify({ answers: answers, form: { groom: form.groom, bride: form.bride, city: form.city, date: form.date, undecided: form.undecided } })); }
+  function queueSave() {
+    if (mode === 'signup') { saveDraft(); setSave('Rascunho guardado neste aparelho'); return; }
+    setSave('Salvando…');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      // O casal vem da SESSÃO (couple_id por padrão no banco): nunca é enviado pelo navegador.
+      sb.from('anamnese').upsert({ answers: answers, updated_at: new Date().toISOString() }, { onConflict: 'couple_id' })
+        .then(function (r) { setSave(r.error ? 'Não foi possível salvar: ' + r.error.message : 'Salvo ✓'); });
+    }, 450);
+  }
+
+  function applyMode() {
+    STEPS = ALL_STEPS.filter(function (s) { return mode === 'signup' || !s.signupOnly; });
+  }
+  function names() {
+    return mode === 'signup' ? { g: form.groom || 'Noivo', b: form.bride || 'Noiva' } : { g: couple.groom_name || 'Noivo', b: couple.bride_name || 'Noiva' };
+  }
+
+
+  // ---------- identidade visual: logo + cores ----------
+  var brand = null, brandTouched = false, brandFile = null, brandSugg = [], brandWhite = false, brandSaveTimer = null;
+  function brandInit() {
+    if (brand) return;
+    var tm = answers.tema || {};
+    brand = { primary: tm.primary || THEME_DEFAULT.primary, accent: tm.accent || THEME_DEFAULT.accent, background: tm.background || THEME_DEFAULT.background, logoData: answers.logo || couple.logo_data || '' };
+    if (couple.theme && couple.theme.primary && !answers.tema) { brand.primary = couple.theme.primary; brand.accent = couple.theme.accent || brand.accent; brand.background = couple.theme.background || brand.background; }
+  }
+  function brandPreview() {
+    var v = themeVars(brand), c = function (k) { return 'rgb(' + v[k].map(Math.round).join(',') + ')'; };
+    var nm = mode === 'signup' ? ((form.groom || 'Ana') + ' &amp; ' + (form.bride || 'Pedro')) : esc(couple.couple_display || 'Ana &amp; Pedro');
+    var logo = brand.logoData ? '<img src="' + brand.logoData + '" alt="" style="height:34px;width:auto;max-width:140px;object-fit:contain">' : '<span style="font-family:Georgia,serif;font-size:20px;letter-spacing:.08em;color:' + c('olive-700') + '">A &amp; P</span>';
+    return '<div style="border:1px solid ' + c('olive-200') + ';border-radius:14px;overflow:hidden;background:' + c('cream-100') + '">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid ' + c('olive-100') + '">' + logo + '<span style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:' + c('olive-500') + '">Presença · Presentes</span></div>' +
+      '<div style="padding:20px 12px;text-align:center"><div style="font-family:Georgia,serif;font-size:26px;color:' + c('olive-700') + ';line-height:1.1">' + nm + '</div>' +
+      '<div style="margin-top:5px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:' + c('gold-600') + '">Vamos nos casar</div>' +
+      '<div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><span style="padding:7px 14px;border-radius:12px;background:' + c('olive-700') + ';color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Confirmar presença</span>' +
+      '<span style="padding:7px 14px;border-radius:12px;background:' + c('gold-100') + ';color:' + c('gold-700') + ';border:1px solid ' + c('gold-300') + ';font-size:10px;font-weight:700">Presentes</span></div></div>' +
+      '<div style="padding:7px 12px;background:' + c('olive-900') + ';color:' + c('cream-200') + ';font-size:10px;text-align:center">' + nm + '</div></div>';
+  }
+  function brandHtml() {
+    var row = function (key, label, hint) {
+      return '<div class="crow"><input type="color" data-bk="' + key + '" value="' + brand[key] + '" oninput="brandSet(\'' + key + '\',this.value)">' +
+        '<div class="lbl">' + label + '<small>' + hint + '</small></div><input type="text" data-bk="' + key + '" data-hex value="' + brand[key] + '" maxlength="7" oninput="brandSet(\'' + key + '\',this.value,true)"></div>';
+    };
+    var sug = brandSugg.length ? '<div class="q" style="margin-top:14px">Cores encontradas na logo</div><div class="sug">' + brandSugg.map(function (h) {
+      return '<div><i style="background:' + h + '"></i><button type="button" onclick="brandSet(\'primary\',\'' + h + '\')">Principal</button><button type="button" onclick="brandSet(\'accent\',\'' + h + '\')">Destaque</button></div>'; }).join('') + '</div>' : '';
+    return '<div class="brand-grid"><div>' +
+      '<div class="q" style="margin-top:6px">Logo ou ícone do casal</div>' +
+      '<div style="display:flex;align-items:center;gap:14px"><div class="logobox">' + (brand.logoData ? '<img src="' + brand.logoData + '" alt="logo">' : 'sem logo') + '</div><div>' +
+      '<label class="btn ghost" style="cursor:pointer;padding:10px 16px">Enviar logo (PNG)<input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="brandPick(this)"></label>' +
+      (brand.logoData ? ' <button type="button" class="linkbtn" onclick="brandLogoRemove()">Remover</button>' : '') +
+      '<label class="chk" style="margin-top:10px"><input type="checkbox"' + (brandWhite ? ' checked' : '') + ' onchange="brandToggleWhite(this.checked)"> Tirar fundo branco da imagem</label></div></div>' +
+      '<p class="hint">PNG com fundo transparente fica melhor. Recortamos as bordas vazias e ajustamos o tamanho para a barra do site; ela também vira o ícone da aba.</p>' + sug +
+      '<div class="q" style="margin-top:18px">Cores do casamento</div>' +
+      row('primary', 'Cor principal', 'títulos, botões e rodapé') + row('accent', 'Cor de destaque', 'detalhes e ícones') + row('background', 'Cor de fundo (clara)', 'fundo das páginas') +
+      '</div><div><div class="q" style="margin-top:6px">Prévia do site</div><div id="brand-preview">' + brandPreview() + '</div></div></div>';
+  }
+  function brandChanged() {
+    brandTouched = true;
+    if (mode === 'signup') {
+      answers.tema = { primary: brand.primary, accent: brand.accent, background: brand.background };
+      if (brand.logoData) answers.logo = brand.logoData; else delete answers.logo;
+      queueSave();
+    } else {
+      setSave('Salvando…'); clearTimeout(brandSaveTimer);
+      brandSaveTimer = setTimeout(function () {
+        sb.from('settings').upsert({ theme: { primary: brand.primary, accent: brand.accent, background: brand.background }, logo_data: brand.logoData || '' }, { onConflict: 'couple_id' })
+          .then(function (r) { setSave(r.error ? 'Não foi possível salvar: ' + r.error.message + ' (rodou o 14_identidade_visual.sql?)' : 'Salvo ✓'); });
+      }, 600);
+    }
+  }
+  window.brandSet = function (key, val, fromHex) {
+    var v = String(val || '').trim(); if (fromHex && v.charAt(0) !== '#') v = '#' + v;
+    if (!/^#[0-9a-f]{6}$/i.test(v)) return;
+    brand[key] = v.toLowerCase();
+    document.querySelectorAll('[data-bk="' + key + '"]').forEach(function (el) { if (el !== document.activeElement) el.value = brand[key]; });
+    var pv = $('brand-preview'); if (pv) pv.innerHTML = brandPreview();
+    brandChanged();
+  };
+  function brandProcess(file) {
+    processLogoFile(file, { removeWhite: brandWhite }).then(function (r) {
+      brand.logoData = r.dataUrl; brandSugg = r.colors || []; brandFile = file; brandChanged(); render();
+    }).catch(function (e) { alert(e.message || 'Não foi possível usar essa imagem.'); });
+  }
+  window.brandPick = function (input) { var f = input.files && input.files[0]; if (f) brandProcess(f); input.value = ''; };
+  window.brandToggleWhite = function (on) { brandWhite = !!on; if (brandFile) brandProcess(brandFile); };
+  window.brandLogoRemove = function () { brand.logoData = ''; brandSugg = []; brandFile = null; brandChanged(); render(); };
+
+  function renderBar() { $('bar').innerHTML = STEPS.map(function (s, i) { return '<i class="' + (i <= stepIdx ? 'on' : '') + '"></i>'; }).join(''); }
+  function optBtn(sel, js, label) { return '<button type="button" class="opt' + (sel ? ' sel' : '') + '" onclick="' + js + '">' + label + '</button>'; }
+  function slugify(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+
+  function render() {
+    var s = STEPS[stepIdx];
+    renderBar();
+    var h = '<div class="kicker">Passo ' + (stepIdx + 1) + ' de ' + STEPS.length + '</div><h2>' + s.title + '</h2>' + (s.sub ? '<p class="sub">' + s.sub + '</p>' : '<div style="height:10px"></div>');
+
+    if (s.type === 'couple') {
+      if (mode === 'signup') {
+        h += '<p class="sub">Bem-vindos! Vamos conhecer vocês para montar o planejamento.</p><div class="two"><div><label for="f-groom">Nome do noivo</label><input type="text" id="f-groom" maxlength="60" value="' + esc(form.groom) + '" oninput="setForm(\'groom\',this.value)"></div>' +
+             '<div><label for="f-bride">Nome da noiva</label><input type="text" id="f-bride" maxlength="60" value="' + esc(form.bride) + '" oninput="setForm(\'bride\',this.value)"></div></div>' +
+             '<label for="f-city">Cidade do casamento (opcional)</label><input type="text" id="f-city" maxlength="80" value="' + esc(form.city) + '" oninput="setForm(\'city\',this.value)">';
+      } else {
+        var nm = [couple.groom_name, couple.bride_name].filter(Boolean).join(' & ') || couple.couple_display || 'vocês';
+        h += '<div class="info"><strong>' + esc(nm) + '</strong>' + (couple.city ? '<br>' + esc(couple.city) : '') + '</div><p class="hint">Esses dados podem ser ajustados no painel, em Configurações.</p>';
+      }
+    } else if (s.type === 'date') {
+      if (mode === 'signup') {
+        h += '<label for="f-date">Data do casamento</label><input type="date" id="f-date" value="' + esc(form.date) + '"' + (form.undecided ? ' disabled' : '') + ' oninput="setForm(\'date\',this.value)">' +
+             '<label class="chk"><input type="checkbox" id="f-undecided"' + (form.undecided ? ' checked' : '') + ' onchange="setForm(\'undecided\',this.checked)"> Ainda não definimos</label><div class="info" id="date-info" style="margin-top:14px">' + dateInfo() + '</div>';
+      } else {
+        var d = couple.wedding_date ? new Date(couple.wedding_date) : null;
+        h += '<div class="info">' + (d && !isNaN(d) ? '<strong>' + esc(d.toLocaleDateString('pt-BR')) + '</strong><br>' + Math.ceil((d - new Date()) / 86400000) + ' dias até o casamento' : 'Ainda não definimos a data.') + '</div><p class="hint">Para mudar a data, use Configurações no painel.</p>';
+      }
+    } else if (s.type === 'blessing') {
+      var sim = answers.bencao === 'Sim';
+      h += '<div class="opts">' + optBtn(answers.bencao === 'Sim', "pickBlessing('Sim')", 'Sim, teremos bênção') + optBtn(answers.bencao === 'Não', "pickBlessing('Não')", 'Não teremos') + '</div>';
+      if (mode === 'signup') {
+        if (sim) h += '<label for="f-bdate">Data da bênção das alianças</label><input type="date" id="f-bdate" value="' + esc(answers.bencao_data || '') + '" oninput="setBlessingDate(this.value)"><p class="hint">Sem data ainda? Dá para preencher depois no painel.</p>';
+        else if (answers.bencao === 'Não') h += '<p class="hint">Tudo bem: a bênção não aparece no site dos convidados.</p>';
+      } else {
+        h += '<div class="info" style="margin-top:14px">' + (couple.blessing_date ? '<strong>' + esc(new Date(couple.blessing_date).toLocaleDateString('pt-BR')) + '</strong>' : 'Sem bênção cadastrada') + '</div><p class="hint">A data da bênção é ajustada no painel, em Configurações (vazio = some do site).</p>';
+      }
+    } else if (s.type === 'budget') {
+      h += '<label for="budget">Valor (R$)</label><input type="number" id="budget" min="0" step="100" placeholder="0" value="' + (Number(answers.orcamento) > 0 ? Number(answers.orcamento) : '') + '" oninput="setBudget(this.value)">';
+    } else if (s.type === 'brand') {
+      brandInit();
+      h += brandHtml();
+    } else if (s.type === 'owners') {
+      var n = names(), owners = [['groom', n.g], ['bride', n.b], ['juntos', 'Juntos']];
+      h += CATS.map(function (c, ci) {
+        return '<div class="row"><span>' + c + '</span><span style="display:flex;gap:6px;flex-wrap:wrap">' + owners.map(function (o) {
+          return optBtn((answers.responsaveis || {})[c] === o[0], 'pickOwner(' + ci + ',\'' + o[0] + '\')', esc(o[1]));
+        }).join('') + '</span></div>';
+      }).join('');
+    } else if (s.type === 'account') {
+      if (!form.slugTouched && !form.slug) form.slug = slugify(form.groom + '-e-' + form.bride).slice(0, 40);
+      h += '<label for="f-slug">Código do casal</label><input type="text" id="f-slug" maxlength="40" autocapitalize="off" autocomplete="off" value="' + esc(form.slug) + '" oninput="setSlug(this.value)">' +
+           '<div class="hint" id="slug-msg">Letras minúsculas, números e hífen (3 a 40). Vocês usam esse código para entrar e ele faz parte do link do site.</div>' +
+           '<label for="f-pw">Senha dos noivos (mín. 8 caracteres)</label><input type="password" id="f-pw" autocomplete="new-password">' +
+           '<label for="f-pw2">Repita a senha</label><input type="password" id="f-pw2" autocomplete="new-password">' +
+           '<div class="err" id="acc-err"></div>';
+      setTimeout(checkSlug, 0);
+    } else if (s.qs) {
+      h += s.qs.map(function (q) {
+        return '<div class="q">' + q.label + '</div><div class="opts">' + q.opts.map(function (o, i) {
+          return optBtn(answers[q.id] === o, 'pick(\'' + q.id + '\',' + i + ')', esc(o));
+        }).join('') + '</div>';
+      }).join('') + '<p class="hint">Toque de novo para desmarcar.</p>';
+    }
+    $('step').innerHTML = h;
+    $('back').style.visibility = stepIdx === 0 ? 'hidden' : 'visible';
+    refreshNext();
+  }
+
+  function dateInfo() {
+    if (form.undecided || !form.date) return form.undecided ? 'Sem problema, dá para definir depois no painel.' : 'Escolha a data ou marque "Ainda não definimos".';
+    var d = new Date(form.date + 'T00:00:00'), days = Math.ceil((d - new Date()) / 86400000);
+    var wd = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][d.getDay()];
+    return '<strong>' + d.toLocaleDateString('pt-BR') + '</strong> (' + wd + ')<br>' + (days >= 0 ? days + ' dias até o casamento' : 'Essa data já passou');
+  }
+
+  function answered(s) {
+    if (s.qs) return s.qs.some(function (q) { return answers[q.id]; });
+    if (s.type === 'budget') return Number(answers.orcamento) > 0;
+    if (s.type === 'blessing') return !!answers.bencao;
+    if (s.type === 'brand') return !!(answers.tema || answers.logo || brandTouched);
+    if (s.type === 'owners') return !!(answers.responsaveis && Object.keys(answers.responsaveis).length);
+    return true;
+  }
+  function canAdvance(s) {
+    if (mode !== 'signup') return true;
+    if (s.type === 'couple') return form.groom.trim() && form.bride.trim();
+    if (s.type === 'date') return form.undecided || !!form.date;
+    if (s.type === 'blessing') return !!answers.bencao;
+    return true;
+  }
+  function refreshNext() {
+    var s = STEPS[stepIdx], last = stepIdx === STEPS.length - 1;
+    var b = $('next');
+    b.textContent = last ? (mode === 'signup' ? 'Criar meu acesso' : 'Concluir') : (s.skip && !answered(s) ? 'Pular' : 'Continuar');
+    b.disabled = !canAdvance(s);
+  }
+
+  window.setForm = function (k, v) {
+    form[k] = v;
+    if (k === 'undecided') { if (v) form.date = ''; render(); saveDraft(); return; }
+    if (k === 'date') { var el = $('date-info'); if (el) el.innerHTML = dateInfo(); }
+    saveDraft(); refreshNext();
+  };
+  window.setSlug = function (v) { form.slug = slugify(v); form.slugTouched = true; clearTimeout(slugTimer); slugOk = null; $('slug-msg').className = 'hint'; $('slug-msg').textContent = 'Verificando…'; slugTimer = setTimeout(checkSlug, 350); };
+  function checkSlug() {
+    var m = $('slug-msg'); if (!m) return;
+    if (!/^[a-z0-9][a-z0-9-]{2,39}$/.test(form.slug)) { slugOk = false; m.className = 'hint bad'; m.textContent = 'Use de 3 a 40 letras minúsculas, números ou hífen.'; return; }
+    sb.rpc('slug_disponivel', { p_slug: form.slug }).then(function (r) {
+      var mm = $('slug-msg'); if (!mm) return;
+      if (r.error) { slugOk = null; mm.className = 'hint bad'; mm.textContent = 'Não foi possível verificar agora (rodou o 11_cadastro.sql?).'; return; }
+      slugOk = !!r.data; mm.className = 'hint ' + (slugOk ? 'ok' : 'bad');
+      mm.textContent = slugOk ? '✓ Código disponível' : 'Esse código já está em uso. Tente outro.';
+    });
+  }
+
+  function findQ(qid) { var q; ALL_STEPS.forEach(function (s) { (s.qs || []).forEach(function (x) { if (x.id === qid) q = x; }); }); return q; }
+  window.pick = function (qid, idx) { var v = findQ(qid).opts[idx]; if (answers[qid] === v) delete answers[qid]; else answers[qid] = v; queueSave(); render(); };
+  window.pickOwner = function (ci, who) {
+    var c = CATS[ci]; answers.responsaveis = answers.responsaveis || {};
+    if (answers.responsaveis[c] === who) delete answers.responsaveis[c]; else answers.responsaveis[c] = who;
+    queueSave(); render();
+  };
+  window.pickBlessing = function (v) {
+    if (answers.bencao === v) { delete answers.bencao; delete answers.bencao_data; } else { answers.bencao = v; if (v === 'Não') delete answers.bencao_data; }
+    queueSave(); render();
+  };
+  window.setBlessingDate = function (v) { if (v) answers.bencao_data = v; else delete answers.bencao_data; queueSave(); };
+  window.setBudget = function (v) { var n = parseFloat(v); if (n > 0) answers.orcamento = n; else delete answers.orcamento; queueSave(); refreshNext(); };
+
+  window.go = function (d) {
+    var s = STEPS[stepIdx];
+    if (d > 0 && !canAdvance(s)) return;
+    if (d > 0 && stepIdx === STEPS.length - 1) { if (mode === 'signup') return doSignup(); return finish('done'); }
+    stepIdx = Math.max(0, Math.min(STEPS.length - 1, stepIdx + d));
+    render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  window.restart = function () { stepIdx = 0; show('wizard'); render(); };
+
+  // Prévia do link com a cara do casal (imagem guardada no banco; o Netlify monta a prévia com ela)
+  function saveOg(kind) {
+    try {
+      var isForm = kind === 'new' || mode === 'signup';
+      var names = isForm ? (form.groom + ' & ' + form.bride) : (couple.couple_display || '');
+      var date = isForm ? form.date : String(couple.wedding_date || '').slice(0, 10);
+      var city = isForm ? form.city : couple.city;
+      var theme = brand ? { primary: brand.primary, accent: brand.accent, background: brand.background } : (couple.theme && couple.theme.primary ? couple.theme : null);
+      var logo = (brand && brand.logoData) || couple.logo_data || '';
+      makeOgCard({ names: names, date: dateBRText(date), city: city, theme: theme, logo: logo }).then(function (img) {
+        return sb.from('og_cards').upsert({ image: img, updated_at: new Date().toISOString() }, { onConflict: 'couple_id' });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  // kind: 'new' (acabou de criar o acesso) | 'done' (acabou de concluir) | 'already' (já tinha concluído antes)
+  function finish(kind) {
+    if (kind !== 'already' && mode === 'account' && !answers._concluida) { answers._concluida = true; queueSave(); }
+    var isNew = kind === 'new';
+    if (kind !== 'already') saveOg(kind);
+    var first = function (n) { return esc(String(n || '').split(' ')[0]); };
+    $('done-title').innerHTML = isNew ? 'Tudo pronto, ' + first(form.groom) + ' &amp; ' + first(form.bride) + '!' : (kind === 'already' ? 'Seu acesso já está pronto' : 'Anamnese concluída!');
+    $('done-text').innerHTML = isNew
+      ? 'O acesso de vocês foi criado. Guardem o código <strong>' + esc(slug) + '</strong> e a senha que escolheram: é com eles que entram no painel.'
+      : (kind === 'already' ? 'A anamnese de vocês já foi respondida. Dá para ir direto ao painel ou revisar as respostas.' : 'Guardamos tudo. Dá para voltar e ajustar quando quiserem.');
+    $('review').classList.toggle('hidden', isNew);
+    $('to-site').href = '/' + encodeURIComponent(slug);
+    show('done');
+  }
+
+  function doSignup() {
+    var pw = $('f-pw').value, pw2 = $('f-pw2').value, err = $('acc-err');
+    err.textContent = '';
+    if (slugOk === false) { err.textContent = 'Escolha um código válido e disponível.'; return; }
+    if (pw.length < 8) { err.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return; }
+    if (pw !== pw2) { err.textContent = 'As senhas não conferem.'; return; }
+    var b = $('next'); b.disabled = true; b.textContent = 'Criando…';
+    sb.rpc('signup_couple', {
+      p_slug: form.slug, p_groom: form.groom.trim(), p_bride: form.bride.trim(),
+      p_wedding_date: form.undecided ? '' : form.date, p_city: form.city.trim(), p_password: pw, p_answers: Object.assign({}, answers, { _concluida: true })
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      var d = r.data;
+      if (!d || !d.ok) {
+        var m = { codigo_indisponivel: 'Esse código não está disponível. Escolha outro.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', nomes_obrigatorios: 'Volte e preencha os dois nomes.', muitos_cadastros: 'Muitos cadastros agora. Tente de novo em alguns minutos.' };
+        err.textContent = m[d && d.error] || 'Não foi possível criar o acesso.';
+        refreshNext(); return;
+      }
+      token = d.token; slug = d.slug; sset(TOKEN_KEY, token); sset('IS_ADMIN_AUTH', 'true'); sset('AUTH_PROFILE', 'casal'); lset(SLUG_KEY, slug);
+      ldel(DRAFT_KEY);
+      mode = 'account'; answers._concluida = true; couple = { groom_name: form.groom, bride_name: form.bride };
+      finish('new');
+    }).catch(function (e) { err.textContent = 'Erro: ' + (e.message || 'tente de novo') + ' (rodou o 11_cadastro.sql?)'; refreshNext(); });
+  }
+
+  // ---- sessão / login de quem já tem conta ----
+  function clearSession() { token = null; slug = ''; sdel(TOKEN_KEY); sdel('IS_ADMIN_AUTH'); sdel('AUTH_PROFILE'); }
+  function startSignup() {
+    mode = 'signup'; applyMode(); answers = {}; couple = {}; brand = null; brandTouched = false; brandSugg = []; brandFile = null;
+    try { var d = JSON.parse(lget(DRAFT_KEY) || 'null'); if (d) { answers = d.answers || {}; Object.assign(form, d.form || {}); } } catch (e) {}
+    $('who').textContent = ''; $('logout').classList.add('hidden'); $('to-login').classList.remove('hidden');
+    stepIdx = 0; show('wizard'); render();
+  }
+  window.showSignup = function () { startSignup(); };
+  window.showLogin = function () { $('login-err').textContent = ''; show('login'); };
+  window.doLogout = function () {
+    var t = token;
+    Promise.resolve(t ? sb.rpc('logout_admin', { p_token: t }) : null).catch(function () {}).then(function () {
+      clearSession(); form = { groom: '', bride: '', city: '', date: '', undecided: false, slug: '', slugTouched: false }; startSignup();
+    });
+  };
+
+  function enter(info) {
+    slug = String(info.slug || '').toLowerCase(); lset(SLUG_KEY, slug);
+    mode = 'account'; applyMode(); answers = {}; couple = {}; brand = null; brandTouched = false; brandSugg = []; brandFile = null;
+    return Promise.all([
+      sb.from('anamnese').select('answers').maybeSingle(),
+      sb.from('settings').select('couple_display,groom_name,bride_name,wedding_date,blessing_date,city,theme,logo_data').limit(1)
+    ]).then(function (rs) {
+      if (rs[0].error) throw new Error('Tabela da anamnese indisponível (rodou o 10_anamnese.sql?).');
+      answers = (rs[0].data && rs[0].data.answers) || {};
+      couple = (rs[1].data && rs[1].data[0]) || {};
+      var name = couple.couple_display || slug;
+      $('who').innerHTML = 'Casal: <strong>' + esc(name) + '</strong>';
+      $('logout').classList.remove('hidden'); $('to-login').classList.add('hidden');
+      stepIdx = 0;
+      if (answers._concluida) { finish('already'); } else { show('wizard'); render(); }
+    });
+  }
+
+  window.doLogin = function (e) {
+    e.preventDefault();
+    var s = $('slug').value.trim().toLowerCase(), p = $('pwd').value;
+    $('login-err').textContent = '';
+    if (!s || !p) { $('login-err').textContent = 'Informe o código do casal e a senha.'; return; }
+    $('login-btn').disabled = true;
+    slug = s; // só para o cabeçalho x-couple-slug da chamada de login
+    sb.rpc('login_admin', { p_slug: s, p_profile: 'casal', p_password: p }).then(function (r) {
+      if (r.error) throw r.error;
+      var d = r.data;
+      if (!d || !d.ok) { slug = ''; $('login-err').textContent = d && d.error === 'bloqueado' ? 'Muitas tentativas. Aguarde 15 minutos.' : 'Código do casal ou senha incorretos.'; return; }
+      token = d.token; sset(TOKEN_KEY, token); sset('IS_ADMIN_AUTH', 'true'); sset('AUTH_PROFILE', 'casal');
+      $('pwd').value = '';
+      return enter({ slug: d.slug });
+    }).catch(function (err) { slug = ''; $('login-err').textContent = 'Não foi possível entrar: ' + (err.message || 'erro desconhecido'); })
+      .then(function () { $('login-btn').disabled = false; });
+  };
+
+  // ---- início: sessão existente → anamnese do casal; senão → PRIMEIRO ACESSO (anamnese) ----
+  var q = new URLSearchParams(location.search).get('c');
+  $('slug').value = (q || lget(SLUG_KEY) || '').toLowerCase();
+  if (token) {
+    sb.rpc('check_admin_session', { p_token: token }).then(function (r) {
+      var d = r.data;
+      if (!d || !d.ok || d.profile !== 'casal') { clearSession(); startSignup(); return; }
+      return enter({ slug: d.slug });
+    }).catch(function () { clearSession(); startSignup(); });
+  } else if (lget(SLUG_KEY) && (!q || lget(SLUG_KEY) === q.toLowerCase())) { show('login'); }   // este aparelho já tem conta: pede o login
+  else { startSignup(); }
+})();
+</script>
+</body>
+</html>

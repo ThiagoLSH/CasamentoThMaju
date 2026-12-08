@@ -1,0 +1,10 @@
+# Links curtos (Netlify). Arquivos que existem de verdade (index.html, og-image.png...) têm prioridade.
+# Página inicial: apresentação do sistema (primeiro acesso)
+/                    /landing.html             200!
+
+/anamnese            /anamnese.html            200
+/painel              /painel.html              200
+/padrinhos/:codigo   /padrinhos.html           200
+/lua-de-mel/:codigo  /lua-de-mel.html          200
+# Site dos convidados: /codigo-do-casal  (ex.: /thiago-maju)
+/:codigo             /index.html               200

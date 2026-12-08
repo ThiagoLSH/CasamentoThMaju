@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite de Padrinhos</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Temos uma pergunta importante para você: quer ser nosso padrinho?">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Convite de Padrinhos">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Quer ser nosso padrinho? 🤍">
+  <meta property="og:description" content="Temos uma pergunta importante para você. Abra o convite.">
+  <meta property="og:image" content="https://thiagoemaju.netlify.app/og-padrinhos.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6efe4">
+  <style>
+    :root { --bg:#f6efe4; --ink:#5a2f3a; --gold:#b8975a; --muted:#7a6a62; --card:#fffdf8; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#241a1d; --ink:#f1e3dc; --gold:#d4b373; --muted:#c1ada3; --card:#2e2226; } }
+    * { box-sizing: border-box; }
+    html, body { margin:0; min-height:100%; }
+    body { background:var(--bg); color:var(--ink); font-family:Georgia,'Baskerville',serif; display:flex; align-items:center; justify-content:center; padding:24px 16px; min-height:100vh; }
+    .card { width:100%; max-width:520px; background:var(--card); border:1px solid var(--gold); outline:1px solid color-mix(in srgb,var(--gold) 40%,transparent); outline-offset:-10px; padding:44px 28px; text-align:center; }
+    .k { letter-spacing:.3em; text-transform:uppercase; font:600 12px Helvetica,Arial,sans-serif; color:var(--gold); }
+    h1 { font-weight:400; font-style:italic; font-size:clamp(34px,9vw,46px); margin:18px 0 10px; line-height:1.1; }
+    .line { width:70px; height:2px; background:var(--gold); margin:18px auto 22px; }
+    p { color:var(--muted); line-height:1.6; margin:0 0 14px; }
+    .names { font-size:22px; color:var(--ink); }
+    .info { margin:22px 0; font-size:15px; color:var(--ink); line-height:1.8; }
+    .btn { display:inline-block; margin-top:10px; padding:14px 26px; border-radius:999px; background:var(--ink); color:var(--bg); text-decoration:none; font:700 12px Helvetica,Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+    .btn.alt { background:transparent; color:var(--ink); border:1px solid var(--gold); }
+    .row { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="k">Um convite especial</div>
+    <h1>Quer ser nosso padrinho?</h1>
+    <div class="line"></div>
+    <p class="names" id="names">Temos uma pergunta importante para você…</p>
+    <p>Teríamos muita honra em contar com você ao nosso lado neste dia tão especial.</p>
+    <div class="info" id="info"></div>
+    <div class="row" id="actions"></div>
+  </main>
+  <script>
+    (function () {
+      var SUPABASE_URL = "https://htpjrrqoncbdvpfdmnkq.supabase.co";
+      var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0cGpycnFvbmNiZHZwZmRtbmtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwMDEyNzUsImV4cCI6MjEwOTU3NzI3NX0.C9UAlPfCFakWWNfgxrnAA71w9qcsZ-cJirvgU9BZq7s";
+      var slug = (new URLSearchParams(location.search).get('c') || location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '') || '').toLowerCase().trim();
+      if (slug === 'padrinhos') slug = '';
+      var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+      if (!slug) return;
+      fetch(SUPABASE_URL + '/rest/v1/settings?select=couple_display,wedding_date_br,blessing_label,blessing_date_br,ceremony_church,city,whatsapp_number&limit=1', {
+        headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'x-couple-slug': slug }
+      }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+        var s = rows && rows[0]; if (!s) return;
+        if (s.couple_display) document.getElementById('names').textContent = s.couple_display;
+        var info = [];
+        if (s.blessing_date_br) info.push('🕊️ ' + esc(s.blessing_label || 'Bênção') + ': ' + esc(s.blessing_date_br));
+        if (s.wedding_date_br) info.push('💍 Casamento: ' + esc(s.wedding_date_br));
+        if (s.ceremony_church) info.push('⛪ ' + esc(s.ceremony_church) + (s.city ? ' — ' + esc(s.city) : ''));
+        document.getElementById('info').innerHTML = info.join('<br>');
+        var num = String(s.whatsapp_number || '').replace(/\D/g, '');
+        if (num.length === 10 || num.length === 11) num = '55' + num;
+        var who = s.couple_display || 'vocês';
+        var link = function (t) { return 'https://wa.me/' + num + '?text=' + encodeURIComponent(t); };
+        if (num) {
+          document.getElementById('actions').innerHTML =
+            '<a class="btn" href="' + link('Aceito com muita alegria ser padrinho/madrinha de ' + who + '! 🤍') + '">Aceito com alegria</a>' +
+            '<a class="btn alt" href="' + link('Oi! Recebi o convite de padrinhos de ' + who + ' e queria conversar com vocês.') + '">Conversar antes</a>';
+        }
+      }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>
